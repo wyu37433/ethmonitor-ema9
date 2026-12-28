@@ -4,7 +4,7 @@ ETHMonitor 持续读取 Binance U 本位永续合约的公开行情，跟踪 **B
 
 行情采集无需交易所 API Key。项目不提供下单功能。首次安装后，系统会采集行情、记录事件，默认关闭对外告警。
 
-[本地试用](#本地试用) · [服务器部署](#服务器部署) · [面板操作](#面板操作) · [飞书接入](#飞书接入) · [电话提醒](#电话提醒) · [运维与排错](#运维与排错)
+[本地试用](#本地试用) · [服务器部署](#服务器部署) · [面板操作](#面板操作) · [飞书接入](#飞书接入) · [老机器人迁移](#飞书-cli-与原机器人迁移) · [参数表](#参数与双机器人) · [电话提醒](#电话提醒) · [运维与排错](#运维与排错)
 
 ## 功能与触发条件
 
@@ -118,7 +118,7 @@ cd app
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y git ca-certificates
+sudo apt-get install -y git ca-certificates python3 iproute2 curl
 git clone https://github.com/wyu37433/ethmonitor-ema9.git
 cd ethmonitor-ema9
 sha256sum --quiet -c SHA256SUMS
@@ -168,13 +168,161 @@ ssh -N -L 127.0.0.1:8088:127.0.0.1:8088 user@server
 
 ## 飞书接入
 
-### 绑定机器人与接收群
+### 先选接入方式
 
-1. 在「集成配置」中保持回调监听端口为空，点击「创建飞书应用机器人」。用目标企业的飞书账号打开本次专用链接，完成后刷新状态。不要公开创建链接或绑定码。
-2. 在飞书应用后台核对机器人能力、接收消息事件 `im.message.receive_v1` 及所需的读取和发送权限，按组织要求发布应用。将机器人加入目标群。
-3. 启用「飞书指令连接与指令回复」，保存正式告警接收群 ID。指令使用长连接，启用后机器人可以回复指令，正式行情通知仍由总开关控制。
-4. 点击「生成老板绑定码」，在有效期内**私聊**机器人发送 `绑定 实际绑定码`。收到成功提示后发送 `菜单` 或 `查看状态`。能收到私聊回复只说明指令链路可用。
-5. 在「通知通道」启用飞书文字并保存。确认目标群、发送条数和事件路由后，再按下节开启正式告警。
+| 需求 | 做法 | 是否需要入站端口 |
+| --- | --- | --- |
+| 老机器人继续向原群发新服务器的行情 | 复用原应用和群 ID，按下方「群告警」配置 | 无需，服务主动请求飞书 HTTPS API |
+| 原机器人收私聊、回卡片、修改规则 | 在新机为原应用初始化 CLI，切换到长连接 | 无需，允许出站 HTTPS/WSS 443 |
+| 保留旧面板地址或换本地端口 | 通过 SSH 映射到新机面板 | 仅需现有 SSH 入口 |
+| 旧业务要求把任意 HTTP 消息转给另一个端口 | 需保留原业务接收器或另写适配器 | 本版本没有通用消息中继接口 |
+
+**先完成新机的 `CHECK_OK`，保持 `EM_LIVE_NOTIFICATIONS=NO`。** 旧机先记录应用 ID、群 ID、订阅方式、原回调 URL、服务名和路由，按文末备份。切换前确认同一应用有没有其他业务使用 HTTP 回调，改成长连接会影响它们。仅迁移群告警时无需动原订阅。
+
+### 端口映射与旧接口
+
+`127.0.0.1:8088` 提供管理面板。配置校验要求 `integrations.feishu_listener_port` 为 JSON 的 `null`。面板的 `/api/feishu/control` 用于管理指令状态，不能接收飞书事件。不要将飞书回调或普通消息 POST 到这里。
+
+例如，在原来访问面板的电脑上执行以下命令，保留本地入口 18088，目标换成新机。将 `user@new-server` 换成实际 SSH 地址。要沿用其他本地端口，只改左边的 18088，先确认端口空闲。
+
+```bash
+ssh -NT -o ExitOnForwardFailure=yes -L 127.0.0.1:18088:127.0.0.1:8088 user@new-server
+```
+
+另开终端运行 `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:18088/api/status`，未登录应返回 401。打开 http://127.0.0.1:18088/ 使用**新机**口令。关闭 SSH 即停止转发，飞书收发独立运行。应用支持 `console --port`，但新装检查固定访问 8088，建议保留服务端默认值。
+
+若原接口是群自定义机器人的 `/bot/v2/hook/…`，仅有 Webhook URL 无法直接填入本项目。需使用有机器人能力的企业自建应用，或保留原 Webhook 发送程序。若旧系统必须继续接收 HTTP 事件，先保留其原订阅，只接入下方发信流程。当前程序不会搬运旧群历史，也不会转发群里所有人的聊天。
+
+### 群告警
+
+1. 在[飞书开发者后台](https://open.feishu.cn/app)打开原自建应用，核对 App ID 和 App Secret，启用机器人能力、申请 `im:message:send_as_bot` 并发布生效。确认机器人已在目标群中。从群设置复制群 ID，或用该应用在[获取群列表](https://open.feishu.cn/document/server-docs/im-v1/chat/list)中按群名核对 `chat_id`。使用 `oc_…`，不要填群邀请链接或用户 ID。
+2. 新机执行 `sudoedit /etc/ethmonitor-v3/feishu.env`。以下占位符全部换成实际值，文件中每行一项，省略 `export`。只发群通知时可跳过 CLI 初始化。
+
+```dotenv
+FEISHU_APP_ID=cli_REPLACE
+FEISHU_APP_SECRET=REPLACE
+FEISHU_CHAT_ID=oc_REPLACE
+```
+
+3. 若 BTC 要走独立机器人或群，用 `sudoedit /etc/ethmonitor-v3/feishu-btc.env` 写入以下三项。共用默认渠道时保持此文件为空。ETH 专属路由同理，在第一个文件使用 `FEISHU_ETHUSDT_` 前缀。
+
+```dotenv
+FEISHU_BTCUSDT_APP_ID=cli_REPLACE
+FEISHU_BTCUSDT_APP_SECRET=REPLACE
+FEISHU_BTCUSDT_CHAT_ID=oc_REPLACE
+```
+
+```bash
+sudo chmod 600 /etc/ethmonitor-v3/feishu{,-btc}.env
+sudo systemctl restart ethmonitor-v3-feishu.service
+sudo systemctl is-active ethmonitor-v3-feishu.service
+```
+
+[发送器](app/ethmonitor/feishu.py)按事件选路。完整的币种三项优先，否则尝试默认 CLI 的已绑定群，最后才用默认环境变量。无币种的事件走默认渠道。**专属三项不齐可能发到默认群，默认 CLI 已激活但群为空会报 `feishu_chat_not_bound`。** 已选渠道发送失败不会自动换群。BTC 指令实例的群设置不会自动变成 BTC 专属告警路由。要固定两个群，请分别配齐两套币种变量。
+
+直连使用 `https://open.feishu.cn/open-apis/` 下的 `POST auth/v3/tenant_access_token/internal` 获取租户令牌，再以 Bearer 令牌调用 `POST im/v1/messages?receive_id_type=chat_id`。接收人为群 ID，消息类型为 text，content 为序列化的文本对象。程序自动管理令牌，两个环境文件仅由发送服务加载。不要把密钥提交到仓库、贴进聊天或写入命令历史。
+
+### 飞书 CLI 与原机器人迁移
+
+安装器已将 Linux amd64 的 CLI 放在 `/opt/ethmonitor-v3/tools/lark-cli-1.0.98/lark-cli`。执行 `sudo -u ethmonitor /opt/ethmonitor-v3/tools/lark-cli-1.0.98/lark-cli --version` 检查。服务使用 `EM_LARK_CLI`、独立 HOME、名为 `ethmonitor` 的 profile 和 `--as bot` 身份。管理员自己登录的 CLI 配置不会自动生效。
+
+**以下 A、B 二选一。** 仅用于刚验收的新机默认实例。若已有 active-home、管理员或接收人限制文件，先核查现有绑定，避免把旧管理员权限交给另一个应用。
+
+#### A. 保留原应用
+
+跳过面板的「创建飞书应用机器人」。在新机私有交互终端执行，输入原应用凭据。密钥通过标准输入传给 CLI。此步骤仅初始化配置，暂不启用指令。
+
+```bash
+sudo -u ethmonitor bash <<'BASH'
+set -eu
+umask 077
+root=/etc/ethmonitor-v3/settings/feishu-onboarding
+mkdir -p "$root"
+cd "$root"
+test ! -e active-home && test ! -e candidate-home || exit 1
+HOME="$(mktemp -d "$root/attempt-XXXXXXXX")"
+export HOME
+export XDG_CONFIG_HOME="$HOME/config" XDG_CACHE_HOME="$HOME/cache"
+cd "$HOME"
+read -rp 'App ID: ' appid </dev/tty
+read -rsp 'App Secret: ' secret </dev/tty
+echo
+printf '%s\n' "$secret" | /opt/ethmonitor-v3/tools/lark-cli-1.0.98/lark-cli config init --name ethmonitor --app-id "$appid" --app-secret-stdin --brand feishu
+unset secret
+printf '%s\n' "$HOME" > "$root/candidate-home"
+BASH
+```
+
+#### B. 新建应用
+
+在「集成配置」保持回调监听端口为空，点击「创建飞书应用机器人」，用目标企业账号打开专用链接并刷新状态。[注册流程](app/ethmonitor/onboarding.py)成功后只写入 `candidate-home`，状态为 `candidate_ready`。在开发者后台核对新应用、创建人和目标群，把机器人加入群。创建链接和绑定码均需保密。
+
+#### 激活并切换
+
+1. 在开发者后台核对[注册脚本](app/ethmonitor/registration_worker.py)请求的应用权限 `im:message.p2p_msg:readonly`、`im:message:readonly`、`im:message:send_as_bot`，确认操作者在应用可用范围内。核对候选应用身份、目标群与管理员后，用下面的命令让[指令服务](app/ethmonitor/bot_control.py)识别候选目录。命令拒绝覆盖已有指针。激活也会改变默认告警选路，继续保持总开关关闭。
+
+```bash
+sudo -u ethmonitor bash <<'BASH'
+set -eu
+umask 077
+cd /etc/ethmonitor-v3/settings/feishu-onboarding
+home=$(cd -- "$(cat candidate-home)" && pwd -P)
+test -d "$home" && test "$(dirname "$home")" = "$PWD" || exit 1
+[[ $(basename "$home") == attempt-* ]] || exit 1
+set -C
+printf '%s\n' "$home" > active-home
+BASH
+```
+
+2. 到切换窗口后暂停旧机告警和旧消费者。旧机也是本项目时，在**旧机**执行 `sudo systemctl stop ethmonitor-v3-{feishu,feishu-control,feishu-control-btc}.service`，仅停止本次要迁移的实例，注意旧机仍可能积累待发事件。其他程序按实际服务名停用。避免两台机器同时消费同一应用。
+3. 新机面板刷新「集成配置」，填入正式接收群 ID，启用「飞书指令连接与指令回复」并保存。飞书后台的事件和回调均选长连接，分别添加接收消息 `im.message.receive_v1` 和卡片交互 `card.action.trigger`，保存并发布。若提示没有连接，先确认新机服务已启动并正在连接，再回后台保存。
+4. 查看下方日志和面板状态。[工作进程](app/ethmonitor/bot_worker.py)自动运行两条 `event consume`，消息和卡片应进入 `connected`。私聊回复走 `im +messages-reply`，CLI 群告警走 `im +messages-send`。无需手动再起常驻消费者。
+5. 点击「生成老板绑定码」，10 分钟内**私聊**机器人发送 `绑定 实际绑定码`。收到成功提示后发送 `查看状态` 和 `菜单`，再点一次只读按钮。确认只有新实例响应。此时私聊可回复，正式告警仍关闭。
+
+```bash
+sudo systemctl status ethmonitor-v3-feishu-control.service --no-pager
+sudo journalctl -u ethmonitor-v3-feishu-control -u ethmonitor-v3-feishu -n 60 --no-pager
+```
+
+`awaiting_app` 先查 active-home 路径及服务账号权限，`disabled` 查指令开关，`authorization_required` 查应用授权和发布版本，`retrying` 查出站网络、事件和卡片订阅。`feishu_auth_failed` 查应用凭据，`feishu_message_failed` 查群 ID、机器人入群及发信权限。
+
+### 参数与双机器人
+
+| 参数与位置 | 新装值和用途 |
+| --- | --- |
+| `runtime.env` 的 `EM_LIVE_NOTIFICATIONS` | 默认 NO，正式投递用 YES。指令回复独立控制 |
+| `settings/config.json` 的 `notifications` | `feishu_enabled`、`voip_enabled` 初始均为 false。文字测试先设 `repeat=1`（1–20，默认 5），`interval_seconds=2`（2–120），`max_age_seconds=600`（30–3600） |
+| `alert_routes.signal / point / fault` | 分别控制信号、点位、异常。可选 inherit、feishu、voip、both、none。单个点位另查 notify |
+| `poll_seconds`、`point_policy.tick_seconds` | K 线轮询默认 20 秒（5–300），实时点位默认 2 秒（2–60） |
+| systemd 的 `EM_CONFIG`、`EM_DB` | 分别指向下文配置和数据库，所有角色应保持一致 |
+| `EM_FEISHU_SYMBOLS`、`EM_FEISHU_CONTROL_ROOT` | 默认服务管理 ETHUSDT，目录为 settings/feishu-onboarding。后缀 -btc 的服务管理 BTCUSDT，目录为 settings/feishu-onboarding-btc |
+
+仅用一个机器人管理两币时，保持 BTC 指令实例未绑定，在新机执行 `sudo systemctl edit ethmonitor-v3-feishu-control.service`，写入以下内容，再执行 `sudo systemctl restart ethmonitor-v3-feishu-control.service`。这只改变指令范围。
+
+```ini
+[Service]
+Environment="EM_FEISHU_SYMBOLS=ETHUSDT,BTCUSDT"
+```
+
+若使用两个独立应用，第二个应用按 A 和激活脚本各执行一次，将两段中的目录末尾都改成 `feishu-onboarding-btc`。默认面板管理第一套。为第二套完成权限和订阅配置，用下列命令设置群并生成私聊绑定码，先替换群 ID。命令会启用第二个应用的指令回复。
+
+```bash
+cd /opt/ethmonitor-v3/current
+sudo -u ethmonitor env EM_FEISHU_CONTROL_ROOT=feishu-onboarding-btc python3 -B - <<'PY'
+from ethmonitor.bot_control import Control
+bot = Control('/etc/ethmonitor-v3/settings/config.json')
+bot.settings(True, 'oc_REPLACE')
+print(bot.pairing()['instruction'])
+PY
+```
+
+### 验收与回退
+
+在「通知通道」启用飞书文字，保持电话关闭，先将连发调为 1，指定文字路由。按下节打开总开关后，使用授权测试群和一个接近当前行情的单次点位，等实际穿越且未命中免打扰时，核对事件、投递记录、群名、机器人和消息条数。两币分群时各测一次。清理测试点位并恢复目标群和正式参数。切换稳定后再取消旧服务自启。
+
+如需回退，先关闭新机总开关并按下节重启，再停新机对应指令服务和发送服务。恢复飞书原订阅方式和回调 URL，发布后检查旧机待发队列、有效期和群配置，再启动原先停止的服务。核对私聊与下一条群通知，避免重复发送。切换期间可能漏掉实时事件。
+
+### 常用私聊指令
 
 | 私聊指令示例 | 用途 |
 | --- | --- |
@@ -186,8 +334,6 @@ ssh -N -L 127.0.0.1:8088:127.0.0.1:8088 user@server
 | `删除点位 规则ID` | 将规则 ID 换成查询结果中的实际值 |
 
 修改指令会返回预览与确认码，核对后再发送 `确认 实际确认码`。Web 和机器人共用规则。按币种分开的机器人只能管理各自范围内的点位和免打扰，通知方式、连发和区间策略属于全局设置。
-
-**已有应用的运维人员**可查看 [飞书发送逻辑](app/ethmonitor/feishu.py)。服务读取 `/etc/ethmonitor-v3/feishu.env` 和 `feishu-btc.env`。完整的币种专用变量（例如 `FEISHU_BTCUSDT_APP_ID`、`FEISHU_BTCUSDT_APP_SECRET`、`FEISHU_BTCUSDT_CHAT_ID`）优先，其次使用已绑定的 CLI 应用，最后才使用默认的 `FEISHU_APP_ID`、`FEISHU_APP_SECRET`、`FEISHU_CHAT_ID`。CLI 已接入但未绑定群时会报错。环境文件只保留在服务器，变更后重启 `ethmonitor-v3-feishu.service`。
 
 ### 开启或暂停正式告警
 
