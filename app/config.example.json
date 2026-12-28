@@ -1,0 +1,12 @@
+{
+  "schema_version": 3,
+  "trading_enabled": false,
+  "symbols": ["BTCUSDT", "ETHUSDT"],
+  "periods": ["5m", "30m"],
+  "poll_seconds": 20,
+  "notifications": {"feishu_enabled": false, "voip_enabled": false, "repeat": 5, "interval_seconds": 2, "max_age_seconds": 600},
+  "mute_ranges": [],
+  "points": [],
+  "patterns": [],
+  "voip": {"endpoint": "9001", "sound": "custom/ethmonitor", "wait_seconds": 35, "max_call_seconds": 60, "cooldown_seconds": 1800, "daily_limit": 10}
+}

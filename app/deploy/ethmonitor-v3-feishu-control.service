@@ -1,0 +1,26 @@
+[Unit]
+Description=ETHMonitor Feishu owner commands (idle until owner setup)
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=ethmonitor
+Group=ethmonitor-v3
+WorkingDirectory=/opt/ethmonitor-v3/current
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=EM_CONFIG=/etc/ethmonitor-v3/settings/config.json
+Environment=EM_DB=/var/lib/ethmonitor-v3/state.sqlite3
+EnvironmentFile=/etc/ethmonitor-v3/runtime.env
+ExecStart=/usr/bin/python3 -m ethmonitor feishu-control
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/etc/ethmonitor-v3/settings /var/lib/ethmonitor-v3
+UMask=0077
+KillMode=control-group
+TimeoutStopSec=15
+[Install]
+WantedBy=multi-user.target

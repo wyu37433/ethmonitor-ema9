@@ -1,0 +1,679 @@
+{
+  "version": "em-alerts-v1",
+  "voice": "Tingting / zh_CN",
+  "format": "mono 8000 Hz signed 16-bit PCM WAV",
+  "clips": {
+    "eth_5m_ema_above": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。整根已收盘的Ｋ线位于九周期指数均线上方。请查看飞书消息和监控面板。",
+      "seconds": 13.0831,
+      "sha256": "8f7acd2fb71b2b6cb014662c3c5e726f728bcba2291d0f1275be54ee75a7e4be",
+      "file": "eth_5m_ema_above.wav",
+      "title": "以太坊 · 5分钟 · 整根K线在EMA9上方",
+      "preview": true
+    },
+    "eth_5m_ema_below": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。整根已收盘的Ｋ线位于九周期指数均线下方。请查看飞书消息和监控面板。",
+      "seconds": 13.0599,
+      "sha256": "355e90f7aa8dd678bfba30cc7721ec7af3c16010e53918a0c8056a9fc534a5e8",
+      "file": "eth_5m_ema_below.wav",
+      "title": "以太坊 · 5分钟 · 整根K线在EMA9下方",
+      "preview": true
+    },
+    "eth_5m_range_up": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。价格已向上突破监控区间。请及时查看飞书消息和面板中的区间边界。",
+      "seconds": 12.1775,
+      "sha256": "1b6bed9ff62ecae8ae1a917d9be0624936a573a33e9c074cf57148620b7a87c6",
+      "file": "eth_5m_range_up.wav",
+      "title": "以太坊 · 5分钟 · 向上突破区间",
+      "preview": true
+    },
+    "eth_5m_range_down": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。价格已向下突破监控区间。请及时查看飞书消息和面板中的区间边界。",
+      "seconds": 12.1659,
+      "sha256": "eef849e53f00562a4a4038e525b5b50ee978a9deaa29c6c602750305c79e7c76",
+      "file": "eth_5m_range_down.wav",
+      "title": "以太坊 · 5分钟 · 向下突破区间",
+      "preview": true
+    },
+    "eth_5m_range_seed": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。新增一个建立区间的方向信号。请到监控面板查看当前区间边界。",
+      "seconds": 11.5505,
+      "sha256": "386658c4b38ab63ea8428ad3d38c4fe90871bdb4a0441a7e6cf34c611e07ce9c",
+      "file": "eth_5m_range_seed.wav",
+      "title": "以太坊 · 5分钟 · 建立区间的方向信号",
+      "preview": true
+    },
+    "eth_5m_point_up": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。价格已向上触达您设置的目标点位。",
+      "seconds": 8.2301,
+      "sha256": "c2a8c2b67370f8421dba91b71c022fe7017d1a45158f292de443935c958812a0",
+      "file": "eth_5m_point_up.wav",
+      "title": "以太坊 · 5分钟 · 向上触达点位",
+      "preview": true
+    },
+    "eth_5m_point_down": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。价格已向下触达您设置的目标点位。",
+      "seconds": 8.2301,
+      "sha256": "c17407478a5c3f663588d99268822ca56d45fb1ac5d415ad7cc33c276332409e",
+      "file": "eth_5m_point_down.wav",
+      "title": "以太坊 · 5分钟 · 向下触达点位",
+      "preview": true
+    },
+    "eth_5m_pattern_bullish": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。已识别到看涨吞没形态。请查看飞书消息和监控面板中的详细信号。",
+      "seconds": 11.9917,
+      "sha256": "bfc6c51f1dacaf51baf7c08aa9f830ecdf067c0a5ba961753603b4cc8a85a1df",
+      "file": "eth_5m_pattern_bullish.wav",
+      "title": "以太坊 · 5分钟 · 看涨吞没",
+      "preview": true
+    },
+    "eth_5m_pattern_bearish": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。已识别到看跌吞没形态。请查看飞书消息和监控面板中的详细信号。",
+      "seconds": 11.9452,
+      "sha256": "ec3ac8c01ebd01ad93fd58d4d6ab5693abb1ce7c813482a03fec8abe26eba298",
+      "file": "eth_5m_pattern_bearish.wav",
+      "title": "以太坊 · 5分钟 · 看跌吞没",
+      "preview": true
+    },
+    "eth_5m_market_failed": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。已收盘Ｋ线采集或数据校验失败。请检查服务器网络和行情采样服务。",
+      "seconds": 12.607,
+      "sha256": "3e1a568f9e640a7720e782a0c1fd7f3750bcdf18ba26372d82b78e38204860e5",
+      "file": "eth_5m_market_failed.wav",
+      "title": "以太坊 · 5分钟 · K线采集失败",
+      "preview": true
+    },
+    "eth_5m_market_stale": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。Ｋ线数据超过系统允许时间没有更新。请检查行情采样进程和服务器网络。",
+      "seconds": 12.9786,
+      "sha256": "f37082b6c2159f23cb792b6eb79cf9f13f4b0f04a63c9005ecbb26916a5a8787",
+      "file": "eth_5m_market_stale.wav",
+      "title": "以太坊 · 5分钟 · K线更新超时",
+      "preview": true
+    },
+    "eth_5m_market_recovered": {
+      "text": "这里是行情监控系统。以太坊五分钟监控提醒。先前的Ｋ线采集或更新异常已恢复正常。请到监控面板核对最新数据。",
+      "seconds": 12.607,
+      "sha256": "c3e4a4e124cc0dadba696eef0d70e59db1b9066cb9d1d4aac591a3c2e7a9234b",
+      "file": "eth_5m_market_recovered.wav",
+      "title": "以太坊 · 5分钟 · K线采集恢复",
+      "preview": true
+    },
+    "eth_30m_ema_above": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。整根已收盘的Ｋ线位于九周期指数均线上方。请查看飞书消息和监控面板。",
+      "seconds": 13.3849,
+      "sha256": "dde481850999877bf38a07b794bfb96562080dbd396b7c59f3a88757f9ad4586",
+      "file": "eth_30m_ema_above.wav",
+      "title": "以太坊 · 30分钟 · 整根K线在EMA9上方",
+      "preview": true
+    },
+    "eth_30m_ema_below": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。整根已收盘的Ｋ线位于九周期指数均线下方。请查看飞书消息和监控面板。",
+      "seconds": 13.3618,
+      "sha256": "b2d4f4b4625247222f97f17bcf6af7e3c3c2e0ac4d7050b3e6a7da18d6d90b25",
+      "file": "eth_30m_ema_below.wav",
+      "title": "以太坊 · 30分钟 · 整根K线在EMA9下方",
+      "preview": true
+    },
+    "eth_30m_range_up": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。价格已向上突破监控区间。请及时查看飞书消息和面板中的区间边界。",
+      "seconds": 12.4678,
+      "sha256": "0dbbd612ee1f8acca16310dbeb5517dbff3806f073c55a8bb005e7dff10d43e6",
+      "file": "eth_30m_range_up.wav",
+      "title": "以太坊 · 30分钟 · 向上突破区间",
+      "preview": true
+    },
+    "eth_30m_range_down": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。价格已向下突破监控区间。请及时查看飞书消息和面板中的区间边界。",
+      "seconds": 12.4678,
+      "sha256": "95e47716cb0d7826fa2be54a605501e02ac4ae8ec555970d144350d7e4521d81",
+      "file": "eth_30m_range_down.wav",
+      "title": "以太坊 · 30分钟 · 向下突破区间",
+      "preview": true
+    },
+    "eth_30m_range_seed": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。新增一个建立区间的方向信号。请到监控面板查看当前区间边界。",
+      "seconds": 11.8524,
+      "sha256": "4d91d8629066de6af79fb3e5b9c39ae4c4adb1d80d444858d263761bc4455306",
+      "file": "eth_30m_range_seed.wav",
+      "title": "以太坊 · 30分钟 · 建立区间的方向信号",
+      "preview": true
+    },
+    "eth_30m_point_up": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。价格已向上触达您设置的目标点位。",
+      "seconds": 8.532,
+      "sha256": "2b99fa09ce762879f690cfa038be83db7b14e02023b1ca2fbd54f0d7fbdb3a76",
+      "file": "eth_30m_point_up.wav",
+      "title": "以太坊 · 30分钟 · 向上触达点位",
+      "preview": true
+    },
+    "eth_30m_point_down": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。价格已向下触达您设置的目标点位。",
+      "seconds": 8.5204,
+      "sha256": "689572cd80f71b6e5d1de3ffe46a49f22a1ea7b16692ba49b2cb2f699db108e7",
+      "file": "eth_30m_point_down.wav",
+      "title": "以太坊 · 30分钟 · 向下触达点位",
+      "preview": true
+    },
+    "eth_30m_pattern_bullish": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。已识别到看涨吞没形态。请查看飞书消息和监控面板中的详细信号。",
+      "seconds": 12.2936,
+      "sha256": "face90781e4b050f18722101fc4e27b3cadc527e180bbca14f74702f4ee47b1f",
+      "file": "eth_30m_pattern_bullish.wav",
+      "title": "以太坊 · 30分钟 · 看涨吞没",
+      "preview": true
+    },
+    "eth_30m_pattern_bearish": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。已识别到看跌吞没形态。请查看飞书消息和监控面板中的详细信号。",
+      "seconds": 12.2471,
+      "sha256": "60f9084cd91632c6f99f5107891f7c94a0f778f66099607207a23ad6ae14d662",
+      "file": "eth_30m_pattern_bearish.wav",
+      "title": "以太坊 · 30分钟 · 看跌吞没",
+      "preview": true
+    },
+    "eth_30m_market_failed": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。已收盘Ｋ线采集或数据校验失败。请检查服务器网络和行情采样服务。",
+      "seconds": 12.9089,
+      "sha256": "f2133e134da70ab5811d3afe3427f7a6ea085f8c5f8e7dce47da6de19668403a",
+      "file": "eth_30m_market_failed.wav",
+      "title": "以太坊 · 30分钟 · K线采集失败",
+      "preview": true
+    },
+    "eth_30m_market_stale": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。Ｋ线数据超过系统允许时间没有更新。请检查行情采样进程和服务器网络。",
+      "seconds": 13.2804,
+      "sha256": "bdbc07b9b7d36ae3529b80a62b82b0dbfc33df6f0ecb41cf72ba66b32999c706",
+      "file": "eth_30m_market_stale.wav",
+      "title": "以太坊 · 30分钟 · K线更新超时",
+      "preview": true
+    },
+    "eth_30m_market_recovered": {
+      "text": "这里是行情监控系统。以太坊三十分钟监控提醒。先前的Ｋ线采集或更新异常已恢复正常。请到监控面板核对最新数据。",
+      "seconds": 12.9089,
+      "sha256": "3aed002454a1736614afaeae97c20d72531ea5299f59ebac7ee926dd58246b9a",
+      "file": "eth_30m_market_recovered.wav",
+      "title": "以太坊 · 30分钟 · K线采集恢复",
+      "preview": true
+    },
+    "eth_price_failed": {
+      "text": "这里是行情监控系统。以太坊实时价格采集失败。请检查服务器网络和价格采集服务。",
+      "seconds": 8.6133,
+      "sha256": "78e16d5fc77a765dc41eee9cea6d157b1d37f5d25ba95dc9d27d472e816e03f6",
+      "file": "eth_price_failed.wav",
+      "title": "以太坊 · 实时价格采集失败",
+      "preview": true
+    },
+    "eth_price_stale": {
+      "text": "这里是行情监控系统。以太坊实时价格超过系统允许时间没有更新。请检查价格采集进程和服务器网络。",
+      "seconds": 10.6566,
+      "sha256": "61a3306e3f7819a920eb3641c29373c4f174b548db066240fdc8041199775de3",
+      "file": "eth_price_stale.wav",
+      "title": "以太坊 · 实时价格更新超时",
+      "preview": true
+    },
+    "eth_price_recovered": {
+      "text": "这里是行情监控系统。以太坊先前的实时价格采集或更新异常已恢复正常。请到面板核对最新价格。",
+      "seconds": 10.1921,
+      "sha256": "e8c16ea4be8f5ecad90eb3ce953d3e2ca50b3b8d3cbdcf12e46dccdd718c8586",
+      "file": "eth_price_recovered.wav",
+      "title": "以太坊 · 实时价格恢复",
+      "preview": true
+    },
+    "btc_5m_ema_above": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。整根已收盘的Ｋ线位于九周期指数均线上方。请查看飞书消息和监控面板。",
+      "seconds": 12.9901,
+      "sha256": "3071bcd8fa2d9b05c4f272cc068c52d16ac42cecce6b9cf1eddd71605630f97e",
+      "file": "btc_5m_ema_above.wav",
+      "title": "比特币 · 5分钟 · 整根K线在EMA9上方",
+      "preview": true
+    },
+    "btc_5m_ema_below": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。整根已收盘的Ｋ线位于九周期指数均线下方。请查看飞书消息和监控面板。",
+      "seconds": 12.9786,
+      "sha256": "0ebbe5f617a0336e15e36dfd081eb40e53c595999a35321e7142979ce33273bc",
+      "file": "btc_5m_ema_below.wav",
+      "title": "比特币 · 5分钟 · 整根K线在EMA9下方",
+      "preview": true
+    },
+    "btc_5m_range_up": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。价格已向上突破监控区间。请及时查看飞书消息和面板中的区间边界。",
+      "seconds": 12.0846,
+      "sha256": "0f204b2cc945627f1638c429182260a159d5e000b3474ac578b46975b07980f1",
+      "file": "btc_5m_range_up.wav",
+      "title": "比特币 · 5分钟 · 向上突破区间",
+      "preview": true
+    },
+    "btc_5m_range_down": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。价格已向下突破监控区间。请及时查看飞书消息和面板中的区间边界。",
+      "seconds": 12.073,
+      "sha256": "d032f613dc69599b3ee096e2d793721900fa8042f5d2b27c54412ed090df3467",
+      "file": "btc_5m_range_down.wav",
+      "title": "比特币 · 5分钟 · 向下突破区间",
+      "preview": true
+    },
+    "btc_5m_range_seed": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。新增一个建立区间的方向信号。请到监控面板查看当前区间边界。",
+      "seconds": 11.4576,
+      "sha256": "bf47a973d302feaf8fedf572c0715a4a23b6f801905442eecd01fccaec8eaa89",
+      "file": "btc_5m_range_seed.wav",
+      "title": "比特币 · 5分钟 · 建立区间的方向信号",
+      "preview": true
+    },
+    "btc_5m_point_up": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。价格已向上触达您设置的目标点位。",
+      "seconds": 8.1372,
+      "sha256": "56e9a16487684b529802489046d182fe9706c97677fc7daa369d9fde6dc3c6e7",
+      "file": "btc_5m_point_up.wav",
+      "title": "比特币 · 5分钟 · 向上触达点位",
+      "preview": true
+    },
+    "btc_5m_point_down": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。价格已向下触达您设置的目标点位。",
+      "seconds": 8.1372,
+      "sha256": "1b5498c8271186caf48a776a569bcc870037e05e6468610107d4a6dd98fd880b",
+      "file": "btc_5m_point_down.wav",
+      "title": "比特币 · 5分钟 · 向下触达点位",
+      "preview": true
+    },
+    "btc_5m_pattern_bullish": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。已识别到看涨吞没形态。请查看飞书消息和监控面板中的详细信号。",
+      "seconds": 11.8989,
+      "sha256": "1fef8cd9555e0db45fcb7c39d57354a30598d1f9489c72b9bd56fcff5fa17868",
+      "file": "btc_5m_pattern_bullish.wav",
+      "title": "比特币 · 5分钟 · 看涨吞没",
+      "preview": true
+    },
+    "btc_5m_pattern_bearish": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。已识别到看跌吞没形态。请查看飞书消息和监控面板中的详细信号。",
+      "seconds": 11.8524,
+      "sha256": "93922cfb05a19c018bb9deba7a02753104533492d83cb2e4647f20e48ff4e67c",
+      "file": "btc_5m_pattern_bearish.wav",
+      "title": "比特币 · 5分钟 · 看跌吞没",
+      "preview": true
+    },
+    "btc_5m_market_failed": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。已收盘Ｋ线采集或数据校验失败。请检查服务器网络和行情采样服务。",
+      "seconds": 12.5141,
+      "sha256": "652bfa7768c76ee5e42c3662b2793b467e1a6ec3c40770f61f4c472b7efb301b",
+      "file": "btc_5m_market_failed.wav",
+      "title": "比特币 · 5分钟 · K线采集失败",
+      "preview": true
+    },
+    "btc_5m_market_stale": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。Ｋ线数据超过系统允许时间没有更新。请检查行情采样进程和服务器网络。",
+      "seconds": 12.8857,
+      "sha256": "87acd619716269a56def508a4119adfc8727415a4bf04731d3ac58481452af74",
+      "file": "btc_5m_market_stale.wav",
+      "title": "比特币 · 5分钟 · K线更新超时",
+      "preview": true
+    },
+    "btc_5m_market_recovered": {
+      "text": "这里是行情监控系统。比特币五分钟监控提醒。先前的Ｋ线采集或更新异常已恢复正常。请到监控面板核对最新数据。",
+      "seconds": 12.5141,
+      "sha256": "2d1313ba1daf191240bc78516b87578ff63b7f14b8ab55bbcfaeda5924998427",
+      "file": "btc_5m_market_recovered.wav",
+      "title": "比特币 · 5分钟 · K线采集恢复",
+      "preview": true
+    },
+    "btc_30m_ema_above": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。整根已收盘的Ｋ线位于九周期指数均线上方。请查看飞书消息和监控面板。",
+      "seconds": 13.2689,
+      "sha256": "b9660ced0564196bb10786c2b66d2fca2445eeb8c9c57c6c4794cdbfd630b8e1",
+      "file": "btc_30m_ema_above.wav",
+      "title": "比特币 · 30分钟 · 整根K线在EMA9上方",
+      "preview": true
+    },
+    "btc_30m_ema_below": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。整根已收盘的Ｋ线位于九周期指数均线下方。请查看飞书消息和监控面板。",
+      "seconds": 13.2573,
+      "sha256": "8d1e986883039d9795517912c33e916f42c2ea41f6f9f7e20eb98edf151c13c8",
+      "file": "btc_30m_ema_below.wav",
+      "title": "比特币 · 30分钟 · 整根K线在EMA9下方",
+      "preview": true
+    },
+    "btc_30m_range_up": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。价格已向上突破监控区间。请及时查看飞书消息和面板中的区间边界。",
+      "seconds": 12.3633,
+      "sha256": "1146d532205ad64dd3434eb6ac822fc3e24bd5850a61d6206cdf7314353caf2c",
+      "file": "btc_30m_range_up.wav",
+      "title": "比特币 · 30分钟 · 向上突破区间",
+      "preview": true
+    },
+    "btc_30m_range_down": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。价格已向下突破监控区间。请及时查看飞书消息和面板中的区间边界。",
+      "seconds": 12.3516,
+      "sha256": "40d494d5075d61bc1dc3d49eab44663bad8339acef5fe442158116ce125dd52c",
+      "file": "btc_30m_range_down.wav",
+      "title": "比特币 · 30分钟 · 向下突破区间",
+      "preview": true
+    },
+    "btc_30m_range_seed": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。新增一个建立区间的方向信号。请到监控面板查看当前区间边界。",
+      "seconds": 11.7363,
+      "sha256": "9db0ed67074890674c6afd82816a51efcd9d3ecb86b033a9a241670797da8569",
+      "file": "btc_30m_range_seed.wav",
+      "title": "比特币 · 30分钟 · 建立区间的方向信号",
+      "preview": true
+    },
+    "btc_30m_point_up": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。价格已向上触达您设置的目标点位。",
+      "seconds": 8.4159,
+      "sha256": "76a58d2cd4069115fb30c317682e688832a1c94ced60e8cb096e3b56ec9e0e07",
+      "file": "btc_30m_point_up.wav",
+      "title": "比特币 · 30分钟 · 向上触达点位",
+      "preview": true
+    },
+    "btc_30m_point_down": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。价格已向下触达您设置的目标点位。",
+      "seconds": 8.4159,
+      "sha256": "a38e1b7505ad15aa537671947bdd4cee4458dd847d0153f2d0ee75c0536b1eb0",
+      "file": "btc_30m_point_down.wav",
+      "title": "比特币 · 30分钟 · 向下触达点位",
+      "preview": true
+    },
+    "btc_30m_pattern_bullish": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。已识别到看涨吞没形态。请查看飞书消息和监控面板中的详细信号。",
+      "seconds": 12.1775,
+      "sha256": "1d040e0d456d4901237de8d6beb7d3a37859da99c8b3bdbcfefeaa2a2bef12e9",
+      "file": "btc_30m_pattern_bullish.wav",
+      "title": "比特币 · 30分钟 · 看涨吞没",
+      "preview": true
+    },
+    "btc_30m_pattern_bearish": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。已识别到看跌吞没形态。请查看飞书消息和监控面板中的详细信号。",
+      "seconds": 12.1426,
+      "sha256": "5da2cad2bcf7a8d7c50fe7a23658f2d9023acca3aa6d3a144f14a3bd2440e691",
+      "file": "btc_30m_pattern_bearish.wav",
+      "title": "比特币 · 30分钟 · 看跌吞没",
+      "preview": true
+    },
+    "btc_30m_market_failed": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。已收盘Ｋ线采集或数据校验失败。请检查服务器网络和行情采样服务。",
+      "seconds": 12.7929,
+      "sha256": "aebad76f55183e65b1eee263fe47c98243b8bbc45043c29e24e94ba22b00d109",
+      "file": "btc_30m_market_failed.wav",
+      "title": "比特币 · 30分钟 · K线采集失败",
+      "preview": true
+    },
+    "btc_30m_market_stale": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。Ｋ线数据超过系统允许时间没有更新。请检查行情采样进程和服务器网络。",
+      "seconds": 13.1644,
+      "sha256": "15f19178c2a54b4a65eeaae766e6aeb712c2176b74ea63d5dd6fdaea211d6d1c",
+      "file": "btc_30m_market_stale.wav",
+      "title": "比特币 · 30分钟 · K线更新超时",
+      "preview": true
+    },
+    "btc_30m_market_recovered": {
+      "text": "这里是行情监控系统。比特币三十分钟监控提醒。先前的Ｋ线采集或更新异常已恢复正常。请到监控面板核对最新数据。",
+      "seconds": 12.7929,
+      "sha256": "0301d7cb0b057efb59dc085582af9bbb7842246a30c697ff8ddcc9bf392749a4",
+      "file": "btc_30m_market_recovered.wav",
+      "title": "比特币 · 30分钟 · K线采集恢复",
+      "preview": true
+    },
+    "btc_price_failed": {
+      "text": "这里是行情监控系统。比特币实时价格采集失败。请检查服务器网络和价格采集服务。",
+      "seconds": 8.5087,
+      "sha256": "68eafff769f8799c53c067f7e8cafb178d94b27019ff0c0da999b77a0e50333f",
+      "file": "btc_price_failed.wav",
+      "title": "比特币 · 实时价格采集失败",
+      "preview": true
+    },
+    "btc_price_stale": {
+      "text": "这里是行情监控系统。比特币实时价格超过系统允许时间没有更新。请检查价格采集进程和服务器网络。",
+      "seconds": 10.5521,
+      "sha256": "d4fe595952729fd6bbba94a44732784b44d662f8c8aa9a7e5dc043bd568ade52",
+      "file": "btc_price_stale.wav",
+      "title": "比特币 · 实时价格更新超时",
+      "preview": true
+    },
+    "btc_price_recovered": {
+      "text": "这里是行情监控系统。比特币先前的实时价格采集或更新异常已恢复正常。请到面板核对最新价格。",
+      "seconds": 10.0761,
+      "sha256": "34d10cd0be21d9a221a6aae8fe31cd86202d7dbb9c2cc0ce4da9396d010b44ba",
+      "file": "btc_price_recovered.wav",
+      "title": "比特币 · 实时价格恢复",
+      "preview": true
+    },
+    "worker_sample_failed": {
+      "text": "这里是行情监控系统。行情采样进程心跳异常，可能已经停止工作。请检查服务器中的对应服务和运行日志。",
+      "seconds": 10.8075,
+      "sha256": "696769fcfa5714ba93608469c77f24c54eef32c3624858d4e05970514ffc2901",
+      "file": "worker_sample_failed.wav",
+      "title": "行情采样进程 · 异常",
+      "preview": true
+    },
+    "worker_sample_recovered": {
+      "text": "这里是行情监控系统。行情采样进程心跳已恢复。请查看监控面板确认当前运行状态。",
+      "seconds": 9.1241,
+      "sha256": "54b76f3dea2aea831832e0926ecff1da8b7f9d9e352e8859bf6d0bb56ab18df4",
+      "file": "worker_sample_recovered.wav",
+      "title": "行情采样进程 · 恢复",
+      "preview": true
+    },
+    "worker_price_failed": {
+      "text": "这里是行情监控系统。实时价格进程心跳异常，可能已经停止工作。请检查服务器中的对应服务和运行日志。",
+      "seconds": 10.7495,
+      "sha256": "0e571643276daf8d0199784a7f1e4e9082b39d9738449f4781de7d2ca9203f2d",
+      "file": "worker_price_failed.wav",
+      "title": "实时价格进程 · 异常",
+      "preview": true
+    },
+    "worker_price_recovered": {
+      "text": "这里是行情监控系统。实时价格进程心跳已恢复。请查看监控面板确认当前运行状态。",
+      "seconds": 9.0776,
+      "sha256": "42bd513cfe42c764cc8ee1791e1a7aebf203c4bf5ad89b99720c8ce03bfaa228",
+      "file": "worker_price_recovered.wav",
+      "title": "实时价格进程 · 恢复",
+      "preview": true
+    },
+    "worker_feishu_failed": {
+      "text": "这里是行情监控系统。飞书消息投递进程心跳异常，可能已经停止工作。请检查服务器中的对应服务和运行日志。",
+      "seconds": 11.179,
+      "sha256": "efbd82a391e3e600baa4eea68b98669f5cee54f87c36b8821880205351cadad3",
+      "file": "worker_feishu_failed.wav",
+      "title": "飞书投递进程 · 异常",
+      "preview": true
+    },
+    "worker_feishu_recovered": {
+      "text": "这里是行情监控系统。飞书消息投递进程心跳已恢复。请查看监控面板确认当前运行状态。",
+      "seconds": 9.5304,
+      "sha256": "8582bc2ea1f1510a3560ab2acf0a7e8a7a32fa72478b462b4135547db74a3cf5",
+      "file": "worker_feishu_recovered.wav",
+      "title": "飞书投递进程 · 恢复",
+      "preview": true
+    },
+    "worker_voip_failed": {
+      "text": "这里是行情监控系统。电话投递进程心跳异常，可能已经停止工作。请检查服务器中的对应服务和运行日志。",
+      "seconds": 10.6798,
+      "sha256": "404cd51686306ee73113fe165ebb4b35b7b4e416ba496b14833ee3d31cbea551",
+      "file": "worker_voip_failed.wav",
+      "title": "电话投递进程 · 异常",
+      "preview": true
+    },
+    "worker_voip_recovered": {
+      "text": "这里是行情监控系统。电话投递进程心跳已恢复。请查看监控面板确认当前运行状态。",
+      "seconds": 8.9964,
+      "sha256": "1c9168ffd453a0caf5c1e6213a6a731bc90d0ec50148d70cdd87bf0b53f83ff0",
+      "file": "worker_voip_recovered.wav",
+      "title": "电话投递进程 · 恢复",
+      "preview": true
+    },
+    "worker_watchdog_failed": {
+      "text": "这里是行情监控系统。运行看门狗进程心跳异常，可能已经停止工作。请检查服务器中的对应服务和运行日志。",
+      "seconds": 10.912,
+      "sha256": "a196e6d7a2956a71b12401a8f7aa857a17c28da9dac429ebb1f07356867bb9e4",
+      "file": "worker_watchdog_failed.wav",
+      "title": "看门狗进程 · 异常",
+      "preview": true
+    },
+    "worker_watchdog_recovered": {
+      "text": "这里是行情监控系统。运行看门狗进程心跳已恢复。请查看监控面板确认当前运行状态。",
+      "seconds": 9.2634,
+      "sha256": "c73976ec009cb06e67cf30eeffa51980801fabe679096ea0978b85455950fccb",
+      "file": "worker_watchdog_recovered.wav",
+      "title": "看门狗进程 · 恢复",
+      "preview": true
+    },
+    "sip_failed": {
+      "text": "这里是行情监控系统。电话接收设备当前不可达。请检查接收设备上的网络电话应用和专用网络连接。行情监控仍独立运行。",
+      "seconds": 12.5374,
+      "sha256": "12dcf51d68c085c436202c1a4e15eea99354c6ecf8a7841a2c123e5765c64412",
+      "file": "sip_failed.wav",
+      "title": "电话接收设备不可达",
+      "preview": true
+    },
+    "sip_recovered": {
+      "text": "这里是行情监控系统。电话接收设备已恢复可达。请保持网络电话应用和专用网络连接正常运行。",
+      "seconds": 9.7626,
+      "sha256": "edd86cacf4b124a022bab530ccb4fa3c9f370da22821ee2bec743d51be67e9d0",
+      "file": "sip_recovered.wav",
+      "title": "电话接收设备恢复可达",
+      "preview": true
+    },
+    "system_failed": {
+      "text": "这里是行情监控系统。系统检测到运行异常。请查看飞书告警和监控面板中的具体原因。",
+      "seconds": 9.1589,
+      "sha256": "644ac9bf5dd3d47dd100f8f7dbda03cd44c7bfe2b8f04a6e684d3f0b21b9da9e",
+      "file": "system_failed.wav",
+      "title": "其他系统异常",
+      "preview": true
+    },
+    "system_recovered": {
+      "text": "这里是行情监控系统。先前报告的运行异常已恢复正常。请查看飞书消息核对恢复项目。",
+      "seconds": 9.0776,
+      "sha256": "0227f0d2141abc54e6c7828c92b9b97ad6aba7cd517c9f54ab782ac935bdfb67",
+      "file": "system_recovered.wav",
+      "title": "其他系统恢复",
+      "preview": true
+    },
+    "generic_alert": {
+      "text": "这里是行情监控系统。有一条新的监控提醒。请查看飞书消息和监控面板了解详情。",
+      "seconds": 8.7178,
+      "sha256": "1b91c5f9f0571066e1d69f8cae25a4f7a361eda7d6ccc6924a56dbe99db3a786",
+      "file": "generic_alert.wav",
+      "title": "通用正式提醒",
+      "preview": true
+    },
+    "target_price": {
+      "text": "目标价格约为，",
+      "seconds": 1.3967,
+      "sha256": "c0dc04ac17bc15b5a9f5566eecf034475df38047663dc616a3092d471b21464a",
+      "file": "target_price.wav",
+      "title": "目标价格引导",
+      "preview": false
+    },
+    "price_unit": {
+      "text": "泰达币。",
+      "seconds": 0.6879,
+      "sha256": "4a0600434ec613d1a59cd127690866818ec090b5e62f587c960b31a44c9ed92c",
+      "file": "price_unit.wav",
+      "title": "价格单位",
+      "preview": false
+    },
+    "point_tail": {
+      "text": "请及时查看飞书消息和监控面板中的准确点位及当前价格。",
+      "seconds": 6.1816,
+      "sha256": "ffb29096e886e094f31c934df35f6f5922d348af224ceed0656407afac1b0489",
+      "file": "point_tail.wav",
+      "title": "点位提醒结尾",
+      "preview": false
+    },
+    "n_dot": {
+      "text": "点，",
+      "seconds": 0.3186,
+      "sha256": "c825e286b661b47741eb99a20f06432e9527b8bf88289d716911ea35b53cb171",
+      "file": "n_dot.wav",
+      "title": "小数点",
+      "preview": false
+    },
+    "n_0": {
+      "text": "零，",
+      "seconds": 0.3641,
+      "sha256": "3b5e1b486f61918a148db9f02c8a2ad3ab48cbe0440f7679cf79d4a0c01fe919",
+      "file": "n_0.wav",
+      "title": "数字 0",
+      "preview": false
+    },
+    "n_1": {
+      "text": "一，",
+      "seconds": 0.2577,
+      "sha256": "31c1cfe23c6c77fb6865f4d7a1130c108d31a1f0b0b9b35fd00b4502554fe290",
+      "file": "n_1.wav",
+      "title": "数字 1",
+      "preview": false
+    },
+    "n_2": {
+      "text": "二，",
+      "seconds": 0.2933,
+      "sha256": "72e666ebb3d993b5c771477f7d93283fb0aec2015f169550cef7ea8e053a7525",
+      "file": "n_2.wav",
+      "title": "数字 2",
+      "preview": false
+    },
+    "n_3": {
+      "text": "三，",
+      "seconds": 0.3966,
+      "sha256": "3f155a58afca582b115f954c4be0a7e9e6ca914d2c82fbfe870c759ec145d7e9",
+      "file": "n_3.wav",
+      "title": "数字 3",
+      "preview": false
+    },
+    "n_4": {
+      "text": "四，",
+      "seconds": 0.3038,
+      "sha256": "6ee5af4461e1768e50b230e397de6da87520e0544b4de3772516df3db14f3510",
+      "file": "n_4.wav",
+      "title": "数字 4",
+      "preview": false
+    },
+    "n_5": {
+      "text": "五，",
+      "seconds": 0.2592,
+      "sha256": "8720be855ba033401daeb515f7216d7c3ece6135f07bff9e88fc83d43f6ba890",
+      "file": "n_5.wav",
+      "title": "数字 5",
+      "preview": false
+    },
+    "n_6": {
+      "text": "六，",
+      "seconds": 0.3524,
+      "sha256": "13e09a089c720a8d10b2b4f9e13f0b025ca6da5280345d536c07e3324ad11a7a",
+      "file": "n_6.wav",
+      "title": "数字 6",
+      "preview": false
+    },
+    "n_7": {
+      "text": "七，",
+      "seconds": 0.3535,
+      "sha256": "3d13a3feb393ae53900e2c689aea4ea56c1915dda6e705c7b00154dd12b736c6",
+      "file": "n_7.wav",
+      "title": "数字 7",
+      "preview": false
+    },
+    "n_8": {
+      "text": "八，",
+      "seconds": 0.2554,
+      "sha256": "1a3e0619b91ceb007490afa042d1146ce7eba2b2ffdd68d025cca6ac17c03f32",
+      "file": "n_8.wav",
+      "title": "数字 8",
+      "preview": false
+    },
+    "n_9": {
+      "text": "九，",
+      "seconds": 0.3302,
+      "sha256": "573dcdc05acb6489ee96fe5b85c7cc3e07d43156d9c863b8098a89cabfca3fe6",
+      "file": "n_9.wav",
+      "title": "数字 9",
+      "preview": false
+    },
+    "short_alert": {
+      "text": "监控告警，请查看飞书。",
+      "seconds": 2.7451,
+      "sha256": "ad4939994e8cae8c36d6ac53d0c8e40199799b8f52e32cd296b11967f38d326c",
+      "file": "short_alert.wav",
+      "title": "短时通话提醒",
+      "preview": true
+    }
+  }
+}

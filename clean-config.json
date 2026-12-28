@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "trading_enabled": false,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "periods": [
+    "5m",
+    "30m"
+  ],
+  "poll_seconds": 20,
+  "notifications": {
+    "feishu_enabled": false,
+    "voip_enabled": false,
+    "repeat": 5,
+    "interval_seconds": 2,
+    "max_age_seconds": 600
+  },
+  "mute_ranges": [],
+  "points": [],
+  "patterns": [],
+  "voip": {
+    "endpoint": "1001",
+    "sound": "custom/ethmonitor",
+    "wait_seconds": 35,
+    "max_call_seconds": 60,
+    "cooldown_seconds": 1800,
+    "daily_limit": 10,
+    "signal_periods": [
+      "30m"
+    ],
+    "max_retries": 1,
+    "retry_seconds": 60,
+    "enforce_limits": true,
+    "queue_on_limit": false
+  },
+  "strategy": {
+    "mode": "range",
+    "seed_signals": 3,
+    "breakout_basis": "close",
+    "reset_policy": "restart"
+  },
+  "point_policy": {
+    "mode": "realtime",
+    "tick_seconds": 2
+  },
+  "mute_policy": {
+    "basis": "last_price"
+  },
+  "alert_routes": {
+    "signal": "inherit",
+    "point": "inherit",
+    "fault": "inherit"
+  },
+  "integrations": {
+    "feishu_listener_port": null
+  }
+}

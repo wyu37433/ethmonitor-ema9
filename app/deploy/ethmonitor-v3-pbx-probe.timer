@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh ETHMonitor PBX snapshot every 15 seconds
+[Timer]
+OnBootSec=10
+OnUnitActiveSec=15
+AccuracySec=1
+Unit=ethmonitor-v3-pbx-probe.service
+[Install]
+WantedBy=timers.target

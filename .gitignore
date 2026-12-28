@@ -1,0 +1,15 @@
+.DS_Store
+._*
+__pycache__/
+*.pyc
+*.log
+*.sqlite*
+*.db
+*.env
+.env*
+*.pem
+*.key
+*.private.*
+config.json
+.venv/
+.lark-cli/

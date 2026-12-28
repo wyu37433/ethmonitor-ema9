@@ -1,0 +1,22 @@
+[Unit]
+Description=ETHMonitor isolated Asterisk (private SIP only)
+After=network-online.target wg-quick@wg0.service
+Requires=wg-quick@wg0.service
+Wants=network-online.target
+[Service]
+Type=simple
+User=ethmonitor-asterisk
+Group=ethmonitor-v3
+RuntimeDirectory=ethmonitor-asterisk
+RuntimeDirectoryMode=0750
+ExecStart=/usr/sbin/asterisk -f -C /etc/ethmonitor-v3/asterisk/asterisk.conf
+Restart=on-failure
+RestartSec=5
+UMask=0007
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/ethmonitor-asterisk /var/spool/ethmonitor-asterisk /var/log/ethmonitor-asterisk /var/lib/ethmonitor-v3/call-results
+[Install]
+WantedBy=multi-user.target
